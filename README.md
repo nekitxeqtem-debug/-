@@ -4,7 +4,7 @@
 
 ## Ссылки
 - **Макет в Figma:** [Открыть прототип](https://www.figma.com/design/kAAII0pICxr3e1Zu042QCR/Untitled?node-id=0-1&t=X932bWINOQ5IbcFi-0) 
-- **Репозиторий GitHub:** [https://github.com/Nikita/de-prep-2027](https://github.com/Nikita/de-prep-2027) *(подставь свой логин)*
+- **Репозиторий GitHub:** (https://github.com/nekitxeqtem-debug/-.git) 
 
 ## Структура проекта
 ```text
