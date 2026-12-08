@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Языковой портал — Главная</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Языковой портал</a>
+
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link is-active">Главная</a>
+        <a href="courses.html" class="nav__link">Курсы</a>
+        <a href="signup.html" class="btn btn--cta">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="card hero__box">
+          <h1>Говорите с миром на его языке</h1>
+          <p class="muted">Живая практика с преподавателями, удобный график и программа под вашу цель.</p>
+          <a href="signup.html" class="btn btn--cta">Записаться на бесплатный урок</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Преимущества</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Заголовок 1 из ТЗ дословно</h3>
+            <p class="muted">Текст преимущества 1 из ТЗ дословно.</p>
+          </article>
+          <article class="card">
+            <h3>Заголовок 2 из ТЗ дословно</h3>
+            <p class="muted">Текст преимущества 2 из ТЗ дословно.</p>
+          </article>
+          <article class="card">
+            <h3>Заголовок 3 из ТЗ дословно</h3>
+            <p class="muted">Текст преимущества 3 из ТЗ дословно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Отзывы</h2>
+        <div class="slider">
+          <button type="button" class="slider__btn" data-prev aria-label="Назад">‹</button>
+
+          <div class="slider__body">
+            <article class="card slide is-active">
+              <h3>Анна Смирнова</h3>
+              <p class="accent-text">Курс: Английский язык</p>
+              <p class="muted">Текст отзыва студента...</p>
+            </article>
+            <article class="card slide">
+              <h3>Дмитрий Ковалёв</h3>
+              <p class="accent-text">Курс: Немецкий язык</p>
+              <p class="muted">Текст второго отзыва студента...</p>
+            </article>
+            <article class="card slide">
+              <h3>Елена Волкова</h3>
+              <p class="accent-text">Курс: Испанский язык</p>
+              <p class="muted">Текст третьего отзыва студента...</p>
+            </article>
+          </div>
+
+          <button type="button" class="slider__btn" data-next aria-label="Вперёд">›</button>
+        </div>
+
+        <div class="dots">
+          <button type="button" class="dot is-active" data-dot="0" aria-label="Отзыв 1"></button>
+          <button type="button" class="dot" data-dot="1" aria-label="Отзыв 2"></button>
+          <button type="button" class="dot" data-dot="2" aria-label="Отзыв 3"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>ул. Лесная, 12</span>
+      <a href="tel:+74951203040">+7(495)-120-30-40</a>
+      <a href="mailto:hello@langportal.ru">hello@langportal.ru</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

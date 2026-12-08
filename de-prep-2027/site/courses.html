@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Языковой портал — Курсы</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Языковой портал</a>
+
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="courses.html" class="nav__link is-active">Курсы</a>
+        <a href="signup.html" class="btn btn--cta">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 style="margin-bottom: 20px;">Наши курсы</h1>
+
+        <div class="courses">
+          <article class="course-card">
+            <img src="img/english.jpg" alt="Занятие английским в группе">
+            <div class="course-card__body">
+              <h3>Английский · Общий</h3>
+              <p class="course-card__price">от 6 900 ₽ / мес</p>
+              <p class="muted">Группы 6–8 человек, 2 занятия в неделю, квалифицированные педагоги с опытом за рубежом.</p>
+              <a href="#calculator" data-select-course="english" class="btn btn--small">Рассчитать / Записаться</a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="img/german.jpg" alt="Занятие немецким в группе">
+            <div class="course-card__body">
+              <h3>Немецкий · Базовый</h3>
+              <p class="course-card__price">от 6 500 ₽ / мес</p>
+              <p class="muted">Группы 6–8 человек, 2 занятия в неделю, уверенная грамматика и живая речь с нуля.</p>
+              <a href="#calculator" data-select-course="german" class="btn btn--small">Рассчитать / Записаться</a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="img/spanish.jpg" alt="Занятие испанским в группе">
+            <div class="course-card__body">
+              <h3>Испанский · Разговорный</h3>
+              <p class="course-card__price">от 6 700 ₽ / мес</p>
+              <p class="muted">Группы 6–8 человек, 2 занятия в неделю, практика общения для поездок и работы.</p>
+              <a href="#calculator" data-select-course="spanish" class="btn btn--small">Рассчитать / Записаться</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="card">
+          <h2 style="margin-bottom: 6px;">Калькулятор стоимости</h2>
+          <p class="muted">При выборе от 8 занятий в месяц автоматически применяется скидка 10%.</p>
+
+          <div class="calc__grid">
+            <label class="field">
+              <span>Курс</span>
+              <select id="calc-course">
+                <option value="english">Английский · Общий (от 6 900 ₽ / 8 ур.)</option>
+                <option value="german">Немецкий · Базовый (от 6 500 ₽ / 8 ур.)</option>
+                <option value="spanish">Испанский · Разговорный (от 6 700 ₽ / 8 ур.)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Формат</span>
+              <select id="calc-format">
+                <option value="1">Группа (базовая цена)</option>
+                <option value="1.5">Индивидуально (×1.5)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Длительность урока</span>
+              <select id="calc-duration">
+                <option value="1">45 минут (×1.0)</option>
+                <option value="1.25">60 минут (×1.25)</option>
+                <option value="1.6">90 минут (×1.6)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Количество занятий</span>
+              <input id="calc-count" type="number" min="1" max="40" value="8" />
+            </label>
+          </div>
+
+          <div class="calc__footer">
+            <div>
+              <div style="font-size: 22px; font-weight: 700;">Итого: <span id="calc-total">6 900 ₽</span></div>
+              <div class="muted" id="calc-per-lesson">863 ₽ за урок (со скидкой 10%)</div>
+            </div>
+            <a href="signup.html" class="btn btn--cta">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>ул. Лесная, 12</span>
+      <a href="tel:+74951203040">+7(495)-120-30-40</a>
+      <a href="mailto:hello@langportal.ru">hello@langportal.ru</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
