@@ -22,11 +22,13 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="section">
       <div class="container">
-        <div class="card hero__box">
+        <div class="card">
           <h1>Говорите с миром на его языке</h1>
-          <p class="muted">Живая практика с преподавателями, удобный график и программа под вашу цель.</p>
+          <p class="muted" style="margin: 10px 0 20px;">
+            Практические занятия с преподавателями, разговорная практика и программа под вашу цель.
+          </p>
           <a href="signup.html" class="btn btn--cta">Записаться на бесплатный урок</a>
         </div>
       </div>
@@ -55,34 +57,37 @@
     <section class="section">
       <div class="container">
         <h2>Отзывы</h2>
-        <div class="slider">
-          <button type="button" class="slider__btn" data-prev aria-label="Назад">‹</button>
 
-          <div class="slider__body">
-            <article class="card slide is-active">
-              <h3>Анна Смирнова</h3>
-              <p class="accent-text">Курс: Английский язык</p>
-              <p class="muted">Текст отзыва студента...</p>
-            </article>
-            <article class="card slide">
-              <h3>Дмитрий Ковалёв</h3>
-              <p class="accent-text">Курс: Немецкий язык</p>
-              <p class="muted">Текст второго отзыва студента...</p>
-            </article>
-            <article class="card slide">
-              <h3>Елена Волкова</h3>
-              <p class="accent-text">Курс: Испанский язык</p>
-              <p class="muted">Текст третьего отзыва студента...</p>
-            </article>
+        <div class="slider" tabindex="0" aria-label="Слайдер отзывов">
+          <button type="button" class="slider__prev" aria-label="Предыдущий отзыв">‹</button>
+
+          <div class="slider__viewport">
+            <div class="slider__track">
+              <article class="card slide">
+                <h3>Анна Смирнова</h3>
+                <p class="accent-text">Курс: Английский язык</p>
+                <p class="muted">Текст отзыва студента...</p>
+              </article>
+              <article class="card slide">
+                <h3>Дмитрий Ковалёв</h3>
+                <p class="accent-text">Курс: Немецкий язык</p>
+                <p class="muted">Текст второго отзыва студента...</p>
+              </article>
+              <article class="card slide">
+                <h3>Елена Волкова</h3>
+                <p class="accent-text">Курс: Испанский язык</p>
+                <p class="muted">Текст третьего отзыва студента...</p>
+              </article>
+            </div>
           </div>
 
-          <button type="button" class="slider__btn" data-next aria-label="Вперёд">›</button>
+          <button type="button" class="slider__next" aria-label="Следующий отзыв">›</button>
         </div>
 
-        <div class="dots">
-          <button type="button" class="dot is-active" data-dot="0" aria-label="Отзыв 1"></button>
-          <button type="button" class="dot" data-dot="1" aria-label="Отзыв 2"></button>
-          <button type="button" class="dot" data-dot="2" aria-label="Отзыв 3"></button>
+        <div class="slider__dots">
+          <button type="button" class="slider__dot active" aria-label="Отзыв 1"></button>
+          <button type="button" class="slider__dot" aria-label="Отзыв 2"></button>
+          <button type="button" class="slider__dot" aria-label="Отзыв 3"></button>
         </div>
       </div>
     </section>
@@ -96,6 +101,16 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/slider.js"></script>
+  <script>
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav');
+    if (burger && nav) {
+      burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', isOpen);
+      });
+    }
+  </script>
 </body>
 </html>

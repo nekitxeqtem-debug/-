@@ -115,3 +115,267 @@ html, body {
   .burger { display: none; }
   .nav { display: flex; }
 }
+/* Виджет калькулятора в стиле экрана */
+.calc-widget {
+  background: #0F172A;
+  border: 1px solid #263454;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.calc-widget__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #141E36;
+  border-bottom: 1px solid #263454;
+}
+
+.calc-widget__badge {
+  background: #243A29;
+  color: #7EE081;
+  border: 1px solid #3B6644;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.calc-widget__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.calc-widget__hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.calc-widget__body {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr;
+  gap: 24px;
+  padding: 22px 20px;
+}
+
+.calc-group {
+  margin-bottom: 20px;
+}
+
+.calc-group:last-child {
+  margin-bottom: 0;
+}
+
+.calc-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* Кнопки длительности */
+.dur-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.dur-btn {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #2A3858;
+  background: #131D33;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dur-btn.is-active {
+  background: #252B54;
+  border-color: #6366F1;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+
+/* Счётчик и слайдер */
+.count-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #2D3C5E;
+  background: #152038;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.count-value {
+  min-width: 34px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.count-slider {
+  flex: 1;
+  accent-color: #6366F1;
+  cursor: pointer;
+}
+
+/* Карточки тарифов */
+.tariff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tariff-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #283656;
+  background: #121B30;
+  cursor: pointer;
+}
+
+.tariff-card input[type="radio"] {
+  display: none;
+}
+
+.tariff-card__radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #526288;
+  margin-top: 2px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tariff-card.is-selected {
+  border-color: #EC4899;
+  background: rgba(236, 72, 153, 0.08);
+}
+
+.tariff-card.is-selected .tariff-card__radio {
+  border-color: #EC4899;
+}
+
+.tariff-card.is-selected .tariff-card__radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #EC4899;
+}
+
+.tariff-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tariff-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tariff-card__mult {
+  color: #F59E0B;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tariff-card__desc {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Правый блок с итогом */
+.calc-summary {
+  background: radial-gradient(circle at top, #182942 0%, #0B111E 75%);
+  border: 1px solid #1E3A5F;
+  border-radius: 14px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.calc-summary__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #7DD3FC;
+  font-weight: 700;
+}
+
+.calc-summary__total {
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 900;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #2DD4BF, #A3E635);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.calc-summary__per-lesson {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.calc-summary__formula {
+  margin-top: 4px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px dashed #2E4C75;
+  background: rgba(15, 23, 42, 0.7);
+  color: #93C5FD;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.calc-summary__btn {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.calc-widget__footer {
+  padding: 10px 20px;
+  background: #0C1322;
+  border-top: 1px solid #1E2A45;
+  font-size: 12px;
+  color: #64748B;
+}
+
+@media (max-width: 820px) {
+  .calc-widget__body {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-widget__hint {
+    margin-left: 0;
+    width: 100%;
+  }
+}

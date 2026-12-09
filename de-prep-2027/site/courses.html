@@ -31,9 +31,9 @@
             <img src="img/english.jpg" alt="Занятие английским в группе">
             <div class="course-card__body">
               <h3>Английский · Общий</h3>
-              <p class="course-card__price">от 6 900 ₽ / мес</p>
+              <p class="course-card__price">от 1 100 ₽ / урок</p>
               <p class="muted">Группы 6–8 человек, 2 занятия в неделю, квалифицированные педагоги с опытом за рубежом.</p>
-              <a href="#calculator" data-select-course="english" class="btn btn--small">Рассчитать / Записаться</a>
+              <a href="signup.html" class="btn btn--small">Записаться</a>
             </div>
           </article>
 
@@ -41,9 +41,9 @@
             <img src="img/german.jpg" alt="Занятие немецким в группе">
             <div class="course-card__body">
               <h3>Немецкий · Базовый</h3>
-              <p class="course-card__price">от 6 500 ₽ / мес</p>
+              <p class="course-card__price">от 1 100 ₽ / урок</p>
               <p class="muted">Группы 6–8 человек, 2 занятия в неделю, уверенная грамматика и живая речь с нуля.</p>
-              <a href="#calculator" data-select-course="german" class="btn btn--small">Рассчитать / Записаться</a>
+              <a href="signup.html" class="btn btn--small">Записаться</a>
             </div>
           </article>
 
@@ -51,9 +51,9 @@
             <img src="img/spanish.jpg" alt="Занятие испанским в группе">
             <div class="course-card__body">
               <h3>Испанский · Разговорный</h3>
-              <p class="course-card__price">от 6 700 ₽ / мес</p>
+              <p class="course-card__price">от 1 100 ₽ / урок</p>
               <p class="muted">Группы 6–8 человек, 2 занятия в неделю, практика общения для поездок и работы.</p>
-              <a href="#calculator" data-select-course="spanish" class="btn btn--small">Рассчитать / Записаться</a>
+              <a href="signup.html" class="btn btn--small">Записаться</a>
             </div>
           </article>
         </div>
@@ -62,49 +62,87 @@
 
     <section class="section" id="calculator">
       <div class="container">
-        <div class="card">
-          <h2 style="margin-bottom: 6px;">Калькулятор стоимости</h2>
-          <p class="muted">При выборе от 8 занятий в месяц автоматически применяется скидка 10%.</p>
-
-          <div class="calc__grid">
-            <label class="field">
-              <span>Курс</span>
-              <select id="calc-course">
-                <option value="english">Английский · Общий (от 6 900 ₽ / 8 ур.)</option>
-                <option value="german">Немецкий · Базовый (от 6 500 ₽ / 8 ур.)</option>
-                <option value="spanish">Испанский · Разговорный (от 6 700 ₽ / 8 ур.)</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Формат</span>
-              <select id="calc-format">
-                <option value="1">Группа (базовая цена)</option>
-                <option value="1.5">Индивидуально (×1.5)</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Длительность урока</span>
-              <select id="calc-duration">
-                <option value="1">45 минут (×1.0)</option>
-                <option value="1.25">60 минут (×1.25)</option>
-                <option value="1.6">90 минут (×1.6)</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Количество занятий</span>
-              <input id="calc-count" type="number" min="1" max="40" value="8" />
-            </label>
+        <div class="calc-widget">
+          <div class="calc-widget__header">
+            <span class="calc-widget__badge">Калькулятор</span>
+            <h2 class="calc-widget__title">Калькулятор стоимости курса</h2>
+            <span class="calc-widget__hint">мгновенный пересчёт при любом изменении</span>
           </div>
 
-          <div class="calc__footer">
-            <div>
-              <div style="font-size: 22px; font-weight: 700;">Итого: <span id="calc-total">6 900 ₽</span></div>
-              <div class="muted" id="calc-per-lesson">863 ₽ за урок (со скидкой 10%)</div>
+          <div class="calc-widget__body">
+            <div class="calc-widget__controls">
+              <div class="calc-group">
+                <div class="calc-label">ПРОДОЛЖИТЕЛЬНОСТЬ ЗАНЯТИЯ</div>
+                <div class="dur-group" role="group" aria-label="Продолжительность занятия">
+                  <button type="button" class="dur-btn" data-dur="45">45 мин</button>
+                  <button type="button" class="dur-btn" data-dur="60">60 мин</button>
+                  <button type="button" class="dur-btn is-active" data-dur="90">90 мин</button>
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label">КОЛИЧЕСТВО ЗАНЯТИЙ</div>
+                <div class="count-row">
+                  <button type="button" class="step-btn" id="count-minus" aria-label="Уменьшить количество">−</button>
+                  <span class="count-value" id="count-display">64</span>
+                  <button type="button" class="step-btn" id="count-plus" aria-label="Увеличить количество">+</button>
+                  <input type="range" id="count-range" class="count-slider" min="1" max="100" value="64" />
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-label">ТАРИФ</div>
+                <div class="tariff-list">
+                  <label class="tariff-card">
+                    <input type="radio" name="tariff" value="value" />
+                    <span class="tariff-card__radio"></span>
+                    <span class="tariff-card__content">
+                      <span class="tariff-card__top">
+                        <strong class="tariff-card__name">Выгодный</strong>
+                        <span class="tariff-card__mult">×1.0</span>
+                      </span>
+                      <span class="tariff-card__desc">Дешевле, но без отмен и переносов</span>
+                    </span>
+                  </label>
+
+                  <label class="tariff-card">
+                    <input type="radio" name="tariff" value="comfort" />
+                    <span class="tariff-card__radio"></span>
+                    <span class="tariff-card__content">
+                      <span class="tariff-card__top">
+                        <strong class="tariff-card__name">Комфортный</strong>
+                        <span class="tariff-card__mult">×1.35</span>
+                      </span>
+                      <span class="tariff-card__desc">Дороже, но можно отменять уроки</span>
+                    </span>
+                  </label>
+
+                  <label class="tariff-card is-selected">
+                    <input type="radio" name="tariff" value="power" checked />
+                    <span class="tariff-card__radio"></span>
+                    <span class="tariff-card__content">
+                      <span class="tariff-card__top">
+                        <strong class="tariff-card__name">Усиленный</strong>
+                        <span class="tariff-card__mult">×1.8</span>
+                      </span>
+                      <span class="tariff-card__desc">Избранные преподаватели и сопровождение методиста</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
             </div>
-            <a href="signup.html" class="btn btn--cta">Записаться</a>
+
+            <aside class="calc-summary">
+              <div class="calc-summary__label">ПРИМЕРНАЯ СТОИМОСТЬ</div>
+              <div class="calc-summary__total" id="total">218 880 ₽</div>
+              <div class="calc-summary__per-lesson" id="per-lesson">3 420 ₽ за занятие</div>
+              <div class="calc-summary__formula" id="formula-text">1900 × 64 × 1.8</div>
+              <a href="signup.html" class="btn btn--cta calc-summary__btn">Записаться</a>
+            </aside>
+          </div>
+
+          <div class="calc-widget__footer">
+            
           </div>
         </div>
       </div>
@@ -119,6 +157,16 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/calc.js"></script>
+  <script>
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav');
+    if (burger && nav) {
+      burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', isOpen);
+      });
+    }
+  </script>
 </body>
 </html>
