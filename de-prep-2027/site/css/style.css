@@ -379,3 +379,124 @@ html, body {
     width: 100%;
   }
 }
+/* Форма записи (День 9) */
+.signup-box {
+  max-width: 620px;
+  margin: 0 auto;
+  background: #0F172A;
+  border: 1px solid #263454;
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+
+.signup-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.signup-box__head h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signup-form .field label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.signup-form .field i {
+  font-style: normal;
+  color: #F43F5E;
+}
+
+.signup-form input[type="text"],
+.signup-form input[type="tel"],
+.signup-form input[type="email"],
+.signup-form select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #2A3858;
+  background: #0B111E;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+  border-color: var(--accent);
+}
+
+/* Состояние ошибки */
+.field--error input,
+.field--error select {
+  border-color: #F43F5E !important;
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35);
+}
+
+.field__error {
+  min-height: 18px;
+  font-size: 13px;
+  color: #FB7185;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.signup-form__submit {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  background: linear-gradient(90deg, #4F6EF7, #EC4899);
+}
+
+.form-status {
+  text-align: center;
+  font-size: 14px;
+  color: #4ADE80;
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.slider__viewport {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider__track {
+  display: block;
+  width: 100%;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+}
+
+.slide.active {
+  display: block;
+}

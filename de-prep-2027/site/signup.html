@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Языковой портал — Запись на урок</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Языковой портал</a>
+
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="courses.html" class="nav__link">Курсы</a>
+        <a href="signup.html" class="btn btn--cta">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="signup-box">
+          <div class="signup-box__head">
+            <span class="calc-widget__badge">ЗАПИСЬ</span>
+            <h1>Запись на бесплатный урок</h1>
+          </div>
+
+          <form id="signup" class="signup-form" novalidate>
+            <div class="field">
+              <label for="fio">ФИО <i>*</i></label>
+              <input id="fio" name="fio" type="text" required placeholder="Иванов Иван Иванович" autocomplete="name" />
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон <i>*</i></label>
+              <input id="phone" name="phone" type="tel" required placeholder="+7(___)___-__-__" autocomplete="tel" />
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Электронная почта <i>*</i></label>
+              <input id="email" name="email" type="email" required placeholder="you@example.ru" autocomplete="email" />
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="course">Курс <i>*</i></label>
+              <select id="course" name="course" required>
+                <option value="">— выберите курс —</option>
+                <option value="english">Английский · Общий</option>
+                <option value="german">Немецкий · Базовый</option>
+                <option value="spanish">Испанский · Разговорный</option>
+              </select>
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field field--checkbox">
+              <label class="checkbox-label">
+                <input id="agree" name="agree" type="checkbox" required />
+                <span>Согласен на обработку персональных данных <i>*</i></span>
+              </label>
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn--cta signup-form__submit">Записаться</button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>ул. Лесная, 12</span>
+      <a href="tel:+74951203040">+7(495)-120-30-40</a>
+      <a href="mailto:hello@langportal.ru">hello@langportal.ru</a>
+    </div>
+  </footer>
+
+  <script src="js/signup.js"></script>
+  <script>
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav');
+    if (burger && nav) {
+      burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', isOpen);
+      });
+    }
+  </script>
+</body>
+</html>
