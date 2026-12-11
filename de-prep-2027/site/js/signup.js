@@ -6,6 +6,8 @@ const course = document.getElementById('course');
 const agree = document.getElementById('agree');
 const statusEl = document.getElementById('form-status');
 
+const fields = { fio, phone, email, course };
+
 
 const RE_FIO = /^[А-Яа-яЁё\s]+$/;                
 const RE_PHONE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/; 
@@ -33,9 +35,23 @@ phone.addEventListener('input', () => {
 
 function setError(input, msg) {
   const field = input.closest('.field');
+  if (!field) return;
   field.classList.toggle('field--error', Boolean(msg));
-  field.querySelector('.field__error').textContent = msg ? `⚠ ${msg}` : '';
+  const errEl = field.querySelector('.field__error');
+  if (errEl) errEl.textContent = msg ? `⚠ ${msg}` : '';
   input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+function showSuccess(msg) {
+  if (!statusEl) return;
+  statusEl.style.color = '#4ADE80';
+  statusEl.textContent = msg;
+}
+
+function showFormError(msg) {
+  if (!statusEl) return;
+  statusEl.style.color = '#FB7185';
+  statusEl.textContent = msg;
 }
 
 function validateField(input) {
@@ -88,15 +104,48 @@ function validateField(input) {
 }
 
 function validate() {
-  const fields = [fio, phone, email, course, agree];
-  const results = fields.map((el) => validateField(el));
+  const ordered = [fio, phone, email, course, agree];
+  const results = ordered.map((el) => validateField(el));
   const firstInvalidIndex = results.findIndex((ok) => !ok);
 
   if (firstInvalidIndex !== -1) {
-    fields[firstInvalidIndex].focus();
+    ordered[firstInvalidIndex].focus();
     return false;
   }
   return true;
+}
+
+async function sendToServer() {
+  try {
+    const res = await fetch('../server/save.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fio: fio.value.trim(),
+        phone: phone.value,
+        email: email.value.trim(),
+        course_id: +course.value
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+      showSuccess('Вы записаны! Менеджер свяжется с вами.');
+      form.reset();
+      document.querySelectorAll('.field--error').forEach((f) => f.classList.remove('field--error'));
+    } else {
+      Object.entries(data.errors || {}).forEach(([k, v]) => {
+        if (fields[k]) {
+          setError(fields[k], v);
+        } else {
+          showFormError(v);
+        }
+      });
+    }
+  } catch (err) {
+    showFormError('Сервер недоступен. Попробуйте ещё раз.');
+  }
 }
 
 [fio, phone, email, course].forEach((el) => {
@@ -106,11 +155,7 @@ agree.addEventListener('change', () => validateField(agree));
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!validate()) {
-    statusEl.textContent = '';
-    return;
-  }
-  statusEl.textContent = 'Все поля заполнены корректно! Заявка готова к отправке.';
-  form.reset();
-  document.querySelectorAll('.field--error').forEach((f) => f.classList.remove('field--error'));
+  showFormError('');
+  if (!validate()) return;
+  sendToServer();
 });
